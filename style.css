@@ -1,0 +1,76 @@
+ /* 
+          1. 배경 설정 
+          이 스피너는 다크 모드나 어두운 배경에서 특히 야광처럼 돋보입니다.
+        */
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #dddddd; /* 짙은 네이비/그레이 배경 */
+        }
+
+        /* 
+          2. 스피너 컨테이너 
+          내부의 링들을 겹치게 만들기 위해 기준점(relative)을 설정합니다.
+        */
+        .hud-spinner {
+            position: relative;
+            width: 60px;
+            height: 60px;
+        }
+
+        /* 
+          3. 공통 링 스타일 
+          position: absolute를 사용해 링들이 서로 같은 자리에 겹치도록 합니다.
+        */
+        .hud-spinner div {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid transparent; /* 기본 테두리는 투명하게 처리합니다 */
+        }
+
+        /* 
+          4. 바깥쪽 링 
+          위, 아래 테두리에만 색상을 주고 '시계 방향'으로 천천히 돕니다.
+        */
+        .hud-spinner .outer-ring {
+            border-top-color: #00d2d3; /* 밝은 시안(Cyan) 색상 */
+            border-bottom-color: #00d2d3;
+            animation: spin 3.5s linear infinite;
+        }
+
+        /* 
+          5. 안쪽 링 
+          크기를 약간 줄이고, 좌/우 테두리에만 포인트 색상을 줍니다. 
+          '반시계 방향'으로 조금 더 빠르게 돕니다.
+        */
+        .hud-spinner .inner-ring {
+            top: 10px;
+            left: 10px;
+            width: calc(100% - 20px); /* 바깥 링보다 20px 작게 만듭니다 */
+            height: calc(100% - 20px);
+            border-left-color: #ff9f43; /* 포인트 오렌지 색상 */
+            border-right-color: #ff9f43;
+            animation: spin-reverse 3.5s linear infinite;
+        }
+
+        /* 
+          6. 키프레임: 시계 방향 회전 
+        */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* 
+          7. 키프레임: 반시계 방향 회전 
+          음수(-360deg)를 사용하여 거꾸로 돌게 만듭니다.
+        */
+        @keyframes spin-reverse {
+            0% { transform: rotate(360deg); }
+            100% { transform: rotate(-360deg); }
+        }
